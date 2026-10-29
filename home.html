@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f0f2f5">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="home.js" defer></script>
+</head>
+<body>
+    <div id="home_container">
+        <main id="home_feed">
+            <header class="feed_header">
+                <div>
+                    <p class="feed_eyebrow">YOUR STUDY COMMUNITY</p>
+                    <h1>From your friends</h1>
+                    <p>Public quiz folders shared by people you know.</p>
+                </div>
+                <span class="feed_status">🌐 Public folders</span>
+            </header>
+
+            <section aria-labelledby="friend_folders_heading">
+                <div class="feed_section_heading">
+                    <h2 id="friend_folders_heading">Friend folders</h2>
+                    <span>Only folders shared publicly appear here</span>
+                </div>
+                <div id="friend_public_folders" class="friend_folder_grid">
+                    <article class="friend_folder_card">
+                        <div class="friend_folder_author">
+                            <div class="feed_avatar avatar_coral" aria-hidden="true">JS</div>
+                            <div><h3>Jane Smith</h3><p>Shared a folder · 2 hours ago</p></div>
+                            <span class="visibility_badge">🌐 Public</span>
+                        </div>
+                        <div class="friend_folder_content">
+                            <span class="large_folder_icon" aria-hidden="true">📁</span>
+                            <div><h2>Algebra Essentials</h2><p>Practice equations, functions, and graphing.</p></div>
+                        </div>
+                        <div class="friend_folder_footer"><span>📝 12 quizzes</span><button type="button">View folder</button></div>
+                    </article>
+
+                    <article class="friend_folder_card">
+                        <div class="friend_folder_author">
+                            <div class="feed_avatar avatar_blue" aria-hidden="true">MJ</div>
+                            <div><h3>Michael Johnson</h3><p>Shared a folder · Yesterday</p></div>
+                            <span class="visibility_badge">🌐 Public</span>
+                        </div>
+                        <div class="friend_folder_content">
+                            <span class="large_folder_icon" aria-hidden="true">📁</span>
+                            <div><h2>Biology Review</h2><p>Cell biology and genetics revision sets.</p></div>
+                        </div>
+                        <div class="friend_folder_footer"><span>📝 8 quizzes</span><button type="button">View folder</button></div>
+                    </article>
+
+                    <article class="friend_folder_card">
+                        <div class="friend_folder_author">
+                            <div class="feed_avatar avatar_green" aria-hidden="true">ED</div>
+                            <div><h3>Emily Davis</h3><p>Shared a folder · 3 days ago</p></div>
+                            <span class="visibility_badge">🌐 Public</span>
+                        </div>
+                        <div class="friend_folder_content">
+                            <span class="large_folder_icon" aria-hidden="true">📁</span>
+                            <div><h2>World History</h2><p>Quick checks from ancient history to the modern era.</p></div>
+                        </div>
+                        <div class="friend_folder_footer"><span>📝 15 quizzes</span><button type="button">View folder</button></div>
+                    </article>
+
+                    <article class="friend_folder_card">
+                        <div class="friend_folder_author">
+                            <div class="feed_avatar avatar_purple" aria-hidden="true">WB</div>
+                            <div><h3>William Brown</h3><p>Shared a folder · 1 week ago</p></div>
+                            <span class="visibility_badge">🌐 Public</span>
+                        </div>
+                        <div class="friend_folder_content">
+                            <span class="large_folder_icon" aria-hidden="true">📁</span>
+                            <div><h2>Spanish Vocabulary</h2><p>Flash quizzes for everyday words and phrases.</p></div>
+                        </div>
+                        <div class="friend_folder_footer"><span>📝 6 quizzes</span><button type="button">View folder</button></div>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="profile_container">
+        <!-- profile info/friends list -->
+        <main>
+            <!-- main profile section -->
+            <div id="profile_section">
+                <div id="cover_photo">
+                    <img id="cover_image" src="images/landscape_placeholder.jpg" alt="Cover photo">
+                    <label class="image_edit_control" for="cover_image_input">Change cover photo</label>
+                    <input id="cover_image_input" class="image_file_input" type="file" accept="image/*">
+                </div>
+
+                <div id="profile_header">
+                    <div id="profile_picture">
+                        <img id="profile_image" src="images/fb_pfp.jpg" alt="Profile picture">
+                        <label class="image_edit_control" for="profile_image_input">Change profile picture</label>
+                        <input id="profile_image_input" class="image_file_input" type="file" accept="image/*">
+                    </div>
+                    
+                    <div id="profile_info">
+                        <h1 id="profile_name">John Doe</h1>
+                        <p id="profile_bio">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                    </div>
+                </div>
+                
+            </div>
+            <!-- friends list -->
+            <div id="friends_list_container">
+                <h2>Friends</h2>
+                <ul id="friends_ulists">
+                    <li>
+                        <div class="friend_profile_picture">
+                            <img src="\images\fb_pfp.jpg"></img>
+                        </div>
+                        <div id="friend_name">Jane Smith</div>
+                    </li>
+                    <li>
+                        <div class="friend_profile_picture">
+                            <img src="\images\fb_pfp.jpg"></img>
+                        </div>
+                        <div id="friend_name">Michael Johnson</div>
+                    </li>
+                    <li>
+                        <div class="friend_profile_picture">
+                            <img src="\images\fb_pfp.jpg"></img>
+                        </div>
+                        <div id="friend_name">Emily Davis</div>
+                    </li>
+                    <li>
+                        <div class="friend_profile_picture">
+                            <img src="\images\fb_pfp.jpg"></img>
+                        </div>
+                        <div id="friend_name">William Brown</div>
+                    </li>
+                </ul>
+                <button id="view_more_friends">View More</button>
+            </div>
+        <!-- quiz folders -->
+            <div>
+                <div id="quiz_folders_container">
+                    <div id="quiz_folders_header">
+                        <h2>Quiz Folders</h2>
+                        <form id="add_quiz_folder_form">
+                            <label class="visually_hidden" for="new_quiz_folder_name">New folder name</label>
+                            <input id="new_quiz_folder_name" type="text" placeholder="Folder name" maxlength="40" required>
+                            <button type="submit">Add Folder</button>
+                        </form>
+                    </div>
+                    <ul id="quiz_folders_ulists">
+                        <li>
+                            <div class="quiz_folder_icon">📁</div>
+                            <div class="quiz_folder_name">Math Quizzes</div>
+                        </li>
+                        <li>
+                            <div class="quiz_folder_icon">📁</div>
+                            <div class="quiz_folder_name">Science Quizzes</div>
+                        </li>
+                        <li>
+                            <div class="quiz_folder_icon">📁</div>
+                            <div class="quiz_folder_name">History Quizzes</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+        
+    </div>
+
+    <div id="addFile_container">
+        <main>
+            <!-- choose file section -->
+            <div id="choose_file_section">Choose file</div>
+            <!-- solo or multiplayer section -->
+            <div id="solo_multiplayer_section">
+                <div>Solo</div>
+                <div>Multiplayer</div>  
+            </div>
+            
+            <!-- Game type section -->
+            <div id="game_type_section">
+                <div>Choose a game type:</div>
+                <!-- <ul>
+                    <li>Multiple Choice</li>
+                    <li>True/False</li>
+                    <li>Fill in the Blank</li>
+                </ul> -->
+                <input type="radio" id="multiple_choice" name="game_type" value="Multiple Choice">
+                <label for="multiple_choice">Multiple Choice</label><br>
+                <input type="radio" id="true_false" name="game_type" value="True or False">
+                <label for="true_false">True or False</label><br>
+                <input type="radio" id="fill_the_blank" name="game_type" value="Fill in the blank">
+                <label for="fill_the_blank">Fill in the blank</label>
+            </div>
+            <!-- choose a destination folder -->
+            <div id="choose_folder_section">
+                <label class="visually_hidden" for="game_folder">Choose a folder</label>
+                <select id="game_folder" name="game_folder">
+                    <option value="" selected disabled>Choose a folder</option>
+                    <option value="Math Quizzes">Math Quizzes</option>
+                    <option value="Science Quizzes">Science Quizzes</option>
+                    <option value="History Quizzes">History Quizzes</option>
+                    <option value="create_new">＋ Create a new folder</option>
+                </select>
+            </div>
+            <!-- create or generate a game ID -->
+            <div id="gameID_section">
+                <input type="text" id="gameID" name="gameID" placeholder="Create a Game ID">
+                <div>Or</div>
+                <div>Generate ID</div>
+                
+            </div>
+        </main>
+    </div>
+
+    <div id="settings_container">
+    </div>
+
+    
+    <div id="bottom_bar">
+        <div>Home</div>
+        <div>Profile</div>
+        <div>+</div>
+        <div>Settings</div>
+        <div>Logout</div>
+    </div>
+</body>
+</html>
