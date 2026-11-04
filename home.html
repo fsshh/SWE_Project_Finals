@@ -101,42 +101,22 @@
                     </div>
                     
                     <div id="profile_info">
-                        <h1 id="profile_name">John Doe</h1>
-                        <p id="profile_bio">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <h1 id="profile_name">My Profile</h1>
+                        <p id="profile_bio">Your account and friends.</p>
                     </div>
                 </div>
                 
             </div>
             <!-- friends list -->
             <div id="friends_list_container">
-                <h2>Friends</h2>
-                <ul id="friends_ulists">
-                    <li>
-                        <div class="friend_profile_picture">
-                            <img src="\images\fb_pfp.jpg"></img>
-                        </div>
-                        <div id="friend_name">Jane Smith</div>
-                    </li>
-                    <li>
-                        <div class="friend_profile_picture">
-                            <img src="\images\fb_pfp.jpg"></img>
-                        </div>
-                        <div id="friend_name">Michael Johnson</div>
-                    </li>
-                    <li>
-                        <div class="friend_profile_picture">
-                            <img src="\images\fb_pfp.jpg"></img>
-                        </div>
-                        <div id="friend_name">Emily Davis</div>
-                    </li>
-                    <li>
-                        <div class="friend_profile_picture">
-                            <img src="\images\fb_pfp.jpg"></img>
-                        </div>
-                        <div id="friend_name">William Brown</div>
-                    </li>
-                </ul>
-                <button id="view_more_friends">View More</button>
+                <div class="friends_heading"><h2>Friends</h2><span id="friends_count">0 friends</span></div>
+                <form id="add_friend_form">
+                    <label for="friend_username">Add someone by username</label>
+                    <div class="friend_search_row"><input id="friend_username" type="search" maxlength="50" placeholder="Search username" autocomplete="off" required><button type="submit">Search</button></div>
+                </form>
+                <p id="friend_status" role="status" aria-live="polite"></p>
+                <ul id="friend_search_results" aria-label="User search results"></ul>
+                <ul id="friends_ulists" aria-label="Your friends"></ul>
             </div>
         <!-- quiz folders -->
             <div>

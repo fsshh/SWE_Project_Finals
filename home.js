@@ -44,8 +44,132 @@ settings_button.addEventListener("click", function() {
 });
 
 logout_button.addEventListener("click", function() {
-    window.location.href = "login_register.html";
+    fetch("/api/logout", { method: "POST" }).finally(function() {
+        window.location.href = "login_register.html";
+    });
 });
+
+async function apiRequest(url, options) {
+    var response = await fetch(url, options || {});
+    var body = await response.json().catch(function() { return {}; });
+    if (!response.ok) {
+        if (response.status === 401) window.location.href = "login_register.html";
+        throw new Error(body.error || "Request failed (HTTP " + response.status + ").");
+    }
+    return body;
+}
+
+function fullName(user) {
+    return [user.first_name, user.last_name].filter(Boolean).join(" ") || user.username;
+}
+
+async function loadProfile() {
+    try {
+        var profile = await apiRequest("/api/me");
+        document.getElementById("profile_name").textContent = fullName(profile.user);
+        document.getElementById("profile_bio").textContent = "@" + profile.user.username;
+        await loadFriends();
+    } catch (error) {
+        document.getElementById("friend_status").textContent = error.message;
+    }
+}
+
+async function loadFriends() {
+    var result = await apiRequest("/api/friends");
+    var list = document.getElementById("friends_ulists");
+    list.replaceChildren();
+    document.getElementById("friends_count").textContent = result.friends.length + (result.friends.length === 1 ? " friend" : " friends");
+
+    if (!result.friends.length) {
+        var empty = document.createElement("li");
+        empty.textContent = "No friends yet. Search by username to add someone.";
+        list.appendChild(empty);
+        return;
+    }
+
+    result.friends.forEach(function(friend) {
+        var item = document.createElement("li");
+        var identity = document.createElement("div");
+        identity.className = "friend_user_identity";
+        var name = document.createElement("strong");
+        name.textContent = fullName(friend);
+        var username = document.createElement("small");
+        username.textContent = "@" + friend.username;
+        identity.append(name, username);
+
+        var remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "remove_friend_button";
+        remove.textContent = "Remove";
+        remove.setAttribute("aria-label", "Remove " + friend.username + " from friends");
+        remove.addEventListener("click", async function() {
+            remove.disabled = true;
+            try {
+                await apiRequest("/api/friends/" + encodeURIComponent(friend.id), { method: "DELETE" });
+                await loadFriends();
+            } catch (error) {
+                document.getElementById("friend_status").textContent = error.message;
+                remove.disabled = false;
+            }
+        });
+        item.append(identity, remove);
+        list.appendChild(item);
+    });
+}
+
+var addFriendForm = document.getElementById("add_friend_form");
+addFriendForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+    var username = document.getElementById("friend_username").value.trim();
+    var status = document.getElementById("friend_status");
+    var resultsList = document.getElementById("friend_search_results");
+    status.textContent = "Searching…";
+    resultsList.replaceChildren();
+
+    try {
+        var search = await apiRequest("/api/users?query=" + encodeURIComponent(username));
+        if (!search.users.length) {
+            status.textContent = "No matching users found.";
+            return;
+        }
+        status.textContent = "Select a user to add:";
+        search.users.forEach(function(user) {
+            var item = document.createElement("li");
+            var identity = document.createElement("div");
+            identity.className = "friend_user_identity";
+            var name = document.createElement("strong");
+            name.textContent = fullName(user);
+            var handle = document.createElement("small");
+            handle.textContent = "@" + user.username;
+            identity.append(name, handle);
+            var add = document.createElement("button");
+            add.type = "button";
+            add.textContent = "Add friend";
+            add.addEventListener("click", async function() {
+                add.disabled = true;
+                try {
+                    await apiRequest("/api/friends", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ username: user.username })
+                    });
+                    status.textContent = "Added @" + user.username + " to your friends.";
+                    resultsList.replaceChildren();
+                    await loadFriends();
+                } catch (error) {
+                    status.textContent = error.message;
+                    add.disabled = false;
+                }
+            });
+            item.append(identity, add);
+            resultsList.appendChild(item);
+        });
+    } catch (error) {
+        status.textContent = error.message;
+    }
+});
+
+loadProfile();
 
 function previewSelectedImage(inputId, imageId) {
     var input = document.getElementById(inputId);
