@@ -63,6 +63,69 @@ function fullName(user) {
     return [user.first_name, user.last_name].filter(Boolean).join(" ") || user.username;
 }
 
+window.loadPublicFolders = async function() {
+    var container = document.getElementById("friend_public_folders");
+    if (!container) return;
+    try {
+        var result = await apiRequest("/api/public-folders");
+        container.replaceChildren();
+        if (!result.folders.length) {
+            var empty = document.createElement("p");
+            empty.className = "public_folder_empty";
+            empty.textContent = "No public folders yet. Make one public from your Quiz Folders section.";
+            container.appendChild(empty);
+            return;
+        }
+        result.folders.forEach(function(folder) {
+            var card = document.createElement("article");
+            card.className = "friend_folder_card";
+            var author = document.createElement("div");
+            author.className = "friend_folder_author";
+            var avatar = document.createElement("div");
+            avatar.className = "feed_avatar avatar_purple";
+            avatar.setAttribute("aria-hidden", "true");
+            avatar.textContent = [folder.first_name, folder.last_name].filter(Boolean).map(function(part) { return part[0]; }).join("").toUpperCase() || folder.username.slice(0, 2).toUpperCase();
+            var identity = document.createElement("div");
+            var name = document.createElement("h3");
+            name.textContent = fullName(folder);
+            var username = document.createElement("p");
+            username.textContent = "@" + folder.username;
+            identity.append(name, username);
+            var badge = document.createElement("span");
+            badge.className = "visibility_badge";
+            badge.textContent = "Public";
+            author.append(avatar, identity, badge);
+
+            var content = document.createElement("div");
+            content.className = "friend_folder_content";
+            var icon = document.createElement("span");
+            icon.className = "large_folder_icon";
+            icon.setAttribute("aria-hidden", "true");
+            icon.textContent = "📁";
+            var details = document.createElement("div");
+            var title = document.createElement("h2");
+            title.textContent = folder.name;
+            details.appendChild(title);
+            content.append(icon, details);
+
+            var footer = document.createElement("div");
+            footer.className = "friend_folder_footer";
+            var count = document.createElement("span");
+            count.textContent = folder.file_count + (folder.file_count === 1 ? " file" : " files");
+            footer.appendChild(count);
+            card.append(author, content, footer);
+            container.appendChild(card);
+        });
+    } catch (error) {
+        container.replaceChildren();
+        var failed = document.createElement("p");
+        failed.className = "public_folder_empty";
+        failed.textContent = error.message;
+        container.appendChild(failed);
+    }
+};
+window.loadPublicFolders();
+
 async function loadProfile() {
     try {
         var profile = await apiRequest("/api/me");
@@ -79,6 +142,24 @@ async function loadFriends() {
     var list = document.getElementById("friends_ulists");
     list.replaceChildren();
     document.getElementById("friends_count").textContent = result.friends.length + (result.friends.length === 1 ? " friend" : " friends");
+
+    var pendingList = document.getElementById("friend_pending_ulists");
+    pendingList.replaceChildren();
+    var pendingCount = result.incoming.length + result.outgoing.length;
+    document.getElementById("pending_count").textContent = pendingCount + (pendingCount === 1 ? " request" : " requests");
+
+    result.incoming.forEach(function(user) {
+        pendingList.appendChild(createPendingFriendItem(user, "incoming"));
+    });
+    result.outgoing.forEach(function(user) {
+        pendingList.appendChild(createPendingFriendItem(user, "outgoing"));
+    });
+
+    if (!pendingCount) {
+        var emptyPending = document.createElement("li");
+        emptyPending.textContent = "No pending friend requests.";
+        pendingList.appendChild(emptyPending);
+    }
 
     if (!result.friends.length) {
         var empty = document.createElement("li");
@@ -117,6 +198,57 @@ async function loadFriends() {
     });
 }
 
+function createPendingFriendItem(user, type) {
+    var item = document.createElement("li");
+    var identity = document.createElement("div");
+    identity.className = "friend_user_identity";
+    var name = document.createElement("strong");
+    name.textContent = fullName(user);
+    var username = document.createElement("small");
+    username.textContent = "@" + user.username;
+    identity.append(name, username);
+
+    var actions = document.createElement("div");
+    actions.className = "pending_friend_actions";
+
+    if (type === "incoming") {
+        var accept = document.createElement("button");
+        accept.type = "button";
+        accept.textContent = "Accept";
+        accept.addEventListener("click", async function() {
+            accept.disabled = true;
+            try {
+                await apiRequest("/api/friends/" + encodeURIComponent(user.id) + "/accept", { method: "PATCH" });
+                document.getElementById("friend_status").textContent = "Accepted @" + user.username + " as a friend.";
+                await loadFriends();
+            } catch (error) {
+                document.getElementById("friend_status").textContent = error.message;
+                accept.disabled = false;
+            }
+        });
+        actions.appendChild(accept);
+    }
+
+    var cancel = document.createElement("button");
+    cancel.type = "button";
+    cancel.className = "remove_friend_button";
+    cancel.textContent = type === "incoming" ? "Decline" : "Cancel";
+    cancel.addEventListener("click", async function() {
+        cancel.disabled = true;
+        try {
+            await apiRequest("/api/friends/" + encodeURIComponent(user.id), { method: "DELETE" });
+            await loadFriends();
+        } catch (error) {
+            document.getElementById("friend_status").textContent = error.message;
+            cancel.disabled = false;
+        }
+    });
+    actions.appendChild(cancel);
+
+    item.append(identity, actions);
+    return item;
+}
+
 var addFriendForm = document.getElementById("add_friend_form");
 addFriendForm.addEventListener("submit", async function(event) {
     event.preventDefault();
@@ -153,7 +285,7 @@ addFriendForm.addEventListener("submit", async function(event) {
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify({ username: user.username })
                     });
-                    status.textContent = "Added @" + user.username + " to your friends.";
+                        status.textContent = "Friend request sent to @" + user.username + ".";
                     resultsList.replaceChildren();
                     await loadFriends();
                 } catch (error) {

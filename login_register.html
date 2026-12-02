@@ -26,7 +26,11 @@
 
             <div>
                 <label for="login_password">Password</label>
-                <input type="password" id="login_password" name="password" placeholder="Enter password">
+                <div class="password_field">
+                    <input type="password" id="login_password" name="password" placeholder="Enter password">
+                    <button type="button" class="password_toggle" data-target="login_password"
+                            aria-label="Show password" aria-pressed="false">Show</button>
+                </div>
             </div>
             <div id="login_error_alert"></div>
             <div id="login_button">Login</div>
@@ -45,17 +49,29 @@
 
             <div>
                 <label for="register_username">Username</label>
-                <input type="text" id="register_username" name="username" placeholder="Enter username">
+                <input type="text" id="register_username" name="username" placeholder="Enter username"
+                       pattern="[a-zA-Z0-9][a-zA-Z0-9._-]{1,18}[a-zA-Z0-9]"
+                       title="3-20 characters; letters, numbers, dots, underscores, or hyphens; start and end with a letter or number">
             </div>
 
             <div>
                 <label for="register_password">Password</label>
-                <input type="password" id="register_password" name="password" placeholder="Enter password">
+                <div class="password_field">
+                    <input type="password" id="register_password" name="password" placeholder="Enter password"
+                           pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s])\S{8,26}"
+                           title="8-26 characters with an uppercase letter, lowercase letter, number, and special character">
+                    <button type="button" class="password_toggle" data-target="register_password"
+                            aria-label="Show password" aria-pressed="false">Show</button>
+                </div>
             </div>
 
             <div>
                 <label for="register_password_confirm">Confirm Password</label>
-                <input type="password" id="register_password_confirm" name="password_confirm" placeholder="Confirm password">
+                <div class="password_field">
+                    <input type="password" id="register_password_confirm" name="password_confirm" placeholder="Confirm password">
+                    <button type="button" class="password_toggle" data-target="register_password_confirm"
+                            aria-label="Show password" aria-pressed="false">Show</button>
+                </div>
             </div>
 
             <div id="register_error_alert"></div>

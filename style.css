@@ -98,6 +98,44 @@ body{
 }
 #login_form input:focus, #register_form input:focus{border-color:var(--accent-color);box-shadow:0 0 0 3px rgba(169,130,232,.18);}
 
+#password_field, .password_field{
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+#login_form .password_field,
+#register_form .password_field{
+    flex-direction: row;
+    gap: 0;
+}
+
+#login_form .password_field input,
+#register_form .password_field input{
+    padding-right: 64px;
+}
+
+.password_toggle{
+    position: absolute;
+    right: 8px;
+    width: auto;
+    min-width: 48px;
+    margin: 0;
+    padding: 6px 8px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--accent-color);
+    font: 600 12px inherit;
+    cursor: pointer;
+}
+
+.password_toggle:hover,
+.password_toggle:focus-visible{
+    background: rgba(169,130,232,.14);
+    outline: none;
+}
+
 #login_error_alert, #register_error_alert{
     color: #ff9d9d;
     font-size: 14px;
@@ -475,7 +513,8 @@ body{
     gap: 8px;
 }
 #add_quiz_folder_form input,
-#add_quiz_folder_form button{
+#add_quiz_folder_form button,
+#add_quiz_folder_form select{
     padding: 8px 10px;
     border: 0;
     border-radius: 5px;
@@ -542,7 +581,7 @@ body{
     box-shadow: 0 22px 60px rgba(0, 0, 0, 0.3);
 }
 #profile_container > main{display:contents;}
-#profile_section{grid-column:1;min-width:0;}
+#profile_section{grid-column:1 / -1;min-width:0;}
 #cover_photo{overflow:hidden;border-radius:14px;background:#393342;}
 #cover_photo > img{display:block;height:230px;}
 #profile_header{
@@ -558,9 +597,8 @@ body{
 #profile_info h1{margin:0;font-size:clamp(24px,3vw,32px);}
 #profile_info p{max-width:680px;margin:7px 0 0;color:#c5c1ce;line-height:1.5;}
 #friends_list_container{
-    align-self:start;
     width:auto;
-    margin-top:0;
+    margin-top:18px;
     padding:18px;
     border:1px solid var(--border-color);
     border-radius:14px;
@@ -591,6 +629,8 @@ body{
 }
 #quiz_folders_header{margin-bottom:18px;}
 #quiz_folders_header h2{font-size:21px;}
+#quiz_folder_search{box-sizing:border-box;width:100%;margin:0 0 12px;padding:10px 12px;border:1px solid #494451;border-radius:8px;background:#17161c;color:var(--text-color);font:inherit;}
+#quiz_folders_ulists{position:relative;}
 #quiz_folders_ulists > li{
     justify-content:center;
     min-height:120px;
@@ -600,8 +640,33 @@ body{
 }
 #quiz_folders_ulists > li:hover{transform:translateY(-2px);border-color:#766296;}
 #quiz_folders_ulists .quiz_folder_icon{font-size:30px;}
+.quiz_folder_button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;height:100%;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;}
+.quiz_folder_button[aria-expanded="true"]{color:#d9c5ff;}
+#folder_files_panel{position:fixed;z-index:20;right:24px;bottom:84px;width:min(360px,calc(100vw - 32px));max-height:55vh;overflow:auto;box-sizing:border-box;padding:20px;border:1px solid #65517e;border-radius:14px;background:#211f27;box-shadow:0 18px 55px rgba(0,0,0,.55);}
+#folder_files_panel[hidden]{display:none;}
+#folder_files_panel h3{margin:0 36px 14px 0;}
+#folder_files_panel > button{position:absolute;top:10px;right:12px;border:0;background:transparent;color:var(--text-color);font-size:24px;cursor:pointer;}
+#folder_files_list{padding-left:20px;}
+#folder_files_list li{padding:7px 0;color:#e0dce6;overflow-wrap:anywhere;}
+#quiz_folder_status{min-height:1.3em;color:#c5c1ce;font-size:13px;}
+#quiz_file_input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
 #add_quiz_folder_form input{border:1px solid #494451;background:#17161c;color:var(--text-color);}
 #add_quiz_folder_form button{background:#72549a;}
+#add_quiz_folder_form select{border:1px solid #494451;background:#17161c;color:var(--text-color);}
+#quiz_folders_ulists > li{gap:8px;padding:12px;}
+#quiz_folders_ulists .quiz_folder_button{min-height:76px;}
+.quiz_folder_visibility{padding:4px 9px;border-radius:999px;background:#393342;color:#d8d1e2;font-size:12px;}
+.quiz_folder_visibility_toggle{padding:7px 10px;border:1px solid #69568b;border-radius:8px;color:#eee6ff;background:#44365a;cursor:pointer;}
+.quiz_folder_visibility_toggle:hover{background:#574372;}
+.quiz_folder_delete_button{padding:7px 10px;border:1px solid #74464d;border-radius:8px;color:#ffd9dc;background:#3b272b;cursor:pointer;}
+.quiz_folder_delete_button:hover{background:#573137;}
+.quiz_folder_delete_button:disabled{opacity:.6;cursor:wait;}
+.public_folder_empty{grid-column:1 / -1;color:#c5c1ce;}
+@media (max-width: 760px){
+    #add_quiz_folder_form{flex-wrap:wrap;}
+    #add_quiz_folder_form select{flex:1;min-width:120px;}
+    .folder_visibility_choice{align-self:center;color:#c5c1ce;font-size:13px;}
+}
 #bottom_bar{
     width:100%;
     box-sizing:border-box;
@@ -837,8 +902,7 @@ body{
 #bottom_bar > div:hover{background:#40364f;}
 @media (max-width: 760px){
     #profile_container{grid-template-columns:minmax(0,1fr);width:calc(100% - 24px);padding:14px;gap:14px;}
-    #profile_section,#friends_list_container,#quiz_folders_container{grid-column:1;}
-    #friends_list_container{display:none;}
+    #profile_section,#quiz_folders_container{grid-column:1;}
     #profile_header{padding-right:10px;padding-left:10px;}
     #profile_info p{font-size:14px;}
     #quiz_folders_container{padding:15px;}
@@ -870,4 +934,12 @@ body{
 #friends_list_container #friends_ulists button{width:auto;margin:0;flex:0 0 auto;}
 #friends_list_container .friend_search_row input{box-sizing:border-box;flex:1 1 0;width:0;min-width:0;}
 #friends_list_container .friend_search_row button{box-sizing:border-box;flex:0 0 auto;width:auto;margin:0;}
+.friend_pending_section{margin:14px 0 10px;}
+.friend_pending_section h3{margin:0;font-size:15px;}
+.friend_pending_section > span{display:block;margin-top:4px;color:#c5c1ce;font-size:13px;}
+#friend_pending_ulists{list-style:none;margin:8px 0 0;padding:0;}
+#friend_pending_ulists li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;margin:8px 0;border-radius:9px;background:var(--surface-raised);}
+.pending_friend_actions{display:flex;gap:6px;flex:0 0 auto;}
+.pending_friend_actions button{width:auto;margin:0;flex:0 0 auto;padding:7px 9px;border-radius:7px;background:#7856a8;cursor:pointer;}
+.pending_friend_actions .remove_friend_button{border:1px solid #66566b;background:transparent;color:#e4c8e9;}
 @media (max-width: 760px){#friends_list_container{display:block;grid-column:1;}}

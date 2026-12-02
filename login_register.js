@@ -7,6 +7,21 @@ var login_form = document.getElementById('login_form');
 var enter_button_login = document.getElementById('login_button');
 var enter_button_register = document.getElementById('register_button');
 
+var registrationRegex = {
+    username: /^(?=[a-zA-Z0-9._-]{3,20}$)(?!.*[._-]{2})[a-zA-Z0-9][a-zA-Z0-9._-]*[a-zA-Z0-9]$/,
+    password: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s])\S{8,26}$/
+};
+
+function getRegistrationFormatError(username, password) {
+    if (!registrationRegex.username.test(username)) {
+        return 'Username must be 3-20 characters and use only letters, numbers, dots, underscores, or hyphens.';
+    }
+    if (!registrationRegex.password.test(password)) {
+        return 'Password must be 8-26 characters with an uppercase letter, lowercase letter, number, and special character.';
+    }
+    return '';
+}
+
 function activateLogin(){
     login_form.style.display = 'flex';
     register_form.style.display = 'none';
@@ -24,6 +39,18 @@ function activateRegister(){
 activateLogin();
 login_button.addEventListener('click', activateLogin);
 register_button.addEventListener('click', activateRegister);
+
+document.querySelectorAll('.password_toggle').forEach(function(toggleButton) {
+    toggleButton.addEventListener('click', function() {
+        var passwordInput = document.getElementById(toggleButton.dataset.target);
+        var isVisible = passwordInput.type === 'text';
+
+        passwordInput.type = isVisible ? 'password' : 'text';
+        toggleButton.textContent = isVisible ? 'Show' : 'Hide';
+        toggleButton.setAttribute('aria-label', isVisible ? 'Show password' : 'Hide password');
+        toggleButton.setAttribute('aria-pressed', String(!isVisible));
+    });
+});
 
 enter_button_login.addEventListener('click', async function() {
     var username = document.getElementById('login_username').value;
@@ -61,6 +88,11 @@ enter_button_register.addEventListener('click', async function() {
         document.getElementById('register_error_alert').textContent = 'Passwords do not match.';
     } else {
         var errorAlert = document.getElementById('register_error_alert');
+        var formatError = getRegistrationFormatError(username, password);
+        if (formatError) {
+            errorAlert.textContent = formatError;
+            return;
+        }
         errorAlert.textContent = '';
         try {
             var response = await fetch('/api/register', {
